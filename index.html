@@ -686,6 +686,222 @@ textarea::placeholder { color: var(--brown-muted); opacity: 0.7; }
 .menu-item-name { flex: 1; line-height: 1.45; }
 .menu-item-price { font-weight: 600; color: var(--brown); white-space: nowrap; font-size: 0.85rem; }
 
+/* ─── ANNOUNCEMENTS — GUEST BANNER ─── */
+#announcements-section {
+  display: none;
+  margin-bottom: 2rem;
+}
+.announcements-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+}
+.announcements-header i { color: var(--gold); font-size: 0.8rem; }
+.announcement-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 0.65rem;
+  box-shadow: var(--shadow-xs);
+  animation: fadeSlideIn 0.35s ease;
+  transition: box-shadow 0.2s;
+}
+.announcement-card:hover { box-shadow: var(--shadow-sm); }
+.announcement-card:last-child { margin-bottom: 0; }
+.ann-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+.ann-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+.ann-body {
+  font-size: 0.84rem;
+  color: var(--brown-mid);
+  line-height: 1.65;
+}
+
+/* ─── ANNOUNCEMENTS — ADMIN TAB ─── */
+#announcements-tab { display: none; }
+#announcements-tab.active { display: block; }
+.ann-admin-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.ann-compose {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.ann-compose-title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ann-compose-title i { color: var(--gold); }
+.ann-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.ann-field label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  margin-bottom: 0.35rem;
+}
+.ann-field input,
+.ann-field select,
+.ann-field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.83rem;
+  color: var(--brown);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+.ann-field input:focus,
+.ann-field select:focus,
+.ann-field textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(183,134,74,.1);
+}
+.ann-field textarea { min-height: 72px; }
+.ann-field-full { grid-column: 1 / -1; }
+.ann-publish-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--brown);
+  color: var(--surface);
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-xs);
+}
+.ann-publish-btn:hover { background: var(--brown-mid); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.ann-publish-btn i { color: var(--gold-light); }
+.ann-list-wrap { padding: 1.25rem 1.5rem; }
+.ann-list-header {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ann-list-header i { color: var(--gold); }
+.ann-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.6rem;
+  transition: box-shadow 0.2s;
+}
+.ann-item:last-child { margin-bottom: 0; }
+.ann-item:hover { box-shadow: var(--shadow-xs); }
+.ann-item-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.ann-item-body { flex: 1; min-width: 0; }
+.ann-item-cat {
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.ann-item-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 3px;
+}
+.ann-item-body-text {
+  font-size: 0.78rem;
+  color: var(--brown-muted);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.ann-item-delete {
+  border: none;
+  background: transparent;
+  color: var(--brown-muted);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+.ann-item-delete:hover { background: var(--danger); color: var(--surface); }
+.ann-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--brown-muted);
+  font-size: 0.85rem;
+}
+.ann-empty i { display: block; font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--gold-pale); }
+
+/* ── CATEGORY COLOR DOTS ── */
+.ann-category-dot { width:7px; height:7px; border-radius:50%; display:inline-block; }
+
 /* ═══════════════════════════════════════
    ADMIN VIEW
 ═══════════════════════════════════════ */
@@ -1087,6 +1303,15 @@ textarea::placeholder { color: var(--brown-muted); opacity: 0.7; }
             </div>
         </section>
 
+        <!-- ANUNCIOS DE RECEPCIÓN -->
+        <div id="announcements-section">
+            <div class="announcements-header">
+                <i class="fa-solid fa-bullhorn"></i>
+                Avisos de Recepción
+            </div>
+            <div id="announcements-list"></div>
+        </div>
+
         <!-- SERVICIOS -->
         <h3 class="section-title" data-t="help-title">¿En qué podemos ayudarle?</h3>
         <p class="section-ornament">— Servicio a su disposición —</p>
@@ -1285,6 +1510,7 @@ textarea::placeholder { color: var(--brown-muted); opacity: 0.7; }
             <div class="sidebar-logo">Casa El Molino<span>Recepción Central</span></div>
             <button class="nav-btn active" onclick="switchTab('requests')"><i class="fa-solid fa-bell"></i> Servicios</button>
             <button class="nav-btn" onclick="switchTab('suggestions')"><i class="fa-solid fa-envelope-open-text"></i> Sugerencias</button>
+            <button class="nav-btn" onclick="switchTab('announcements')"><i class="fa-solid fa-bullhorn"></i> Anuncios</button>
             <button class="nav-btn" onclick="switchTab('metrics')"><i class="fa-solid fa-chart-bar"></i> Métricas</button>
         </aside>
 
@@ -1342,6 +1568,55 @@ textarea::placeholder { color: var(--brown-muted); opacity: 0.7; }
                         <tr><td colspan="4" style="text-align:center;padding:3rem;color:var(--brown-muted);">Cargando...</td></tr>
                     </tbody>
                 </table>
+            </div>
+
+            <!-- Tab Anuncios -->
+            <div id="announcements-tab">
+                <div class="ann-admin-wrap">
+                    <div class="ann-compose">
+                        <div class="ann-compose-title">
+                            <i class="fa-solid fa-pencil"></i>
+                            Nuevo anuncio para todas las habitaciones
+                        </div>
+                        <div class="ann-form-grid">
+                            <div class="ann-field">
+                                <label>Categoría</label>
+                                <select id="ann-category">
+                                    <option value="info">📋 Información general</option>
+                                    <option value="food">🍳 Desayuno / Alimentos</option>
+                                    <option value="pool">🏊 Alberca / Amenidades</option>
+                                    <option value="event">🎉 Evento especial</option>
+                                    <option value="maintenance">🔧 Mantenimiento</option>
+                                    <option value="checkout">🕐 Check-out</option>
+                                </select>
+                            </div>
+                            <div class="ann-field">
+                                <label>Título del anuncio</label>
+                                <input type="text" id="ann-title" placeholder="Ej: Horario de desayuno" maxlength="60">
+                            </div>
+                            <div class="ann-field ann-field-full">
+                                <label>Mensaje</label>
+                                <textarea id="ann-body" placeholder="Ej: El desayuno se sirve de 7:00 a 10:30 AM en el área del jardín. Incluye café, fruta fresca y opciones calientes." maxlength="280"></textarea>
+                            </div>
+                        </div>
+                        <button class="ann-publish-btn" onclick="publishAnnouncement()">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Publicar en todas las habitaciones
+                        </button>
+                    </div>
+                    <div class="ann-list-wrap">
+                        <div class="ann-list-header">
+                            <i class="fa-solid fa-list"></i>
+                            Anuncios activos
+                        </div>
+                        <div id="ann-admin-list">
+                            <div class="ann-empty">
+                                <i class="fa-regular fa-bell-slash"></i>
+                                No hay anuncios activos. Publica uno arriba.
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Tab Métricas -->
@@ -1685,6 +1960,42 @@ function initGuest() {
     document.getElementById('open-restaurant-btn').addEventListener('click', () => modal.style.display = 'flex');
     document.getElementById('close-modal').addEventListener('click', () => modal.style.display = 'none');
     window.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // ── Anuncios en tiempo real ────────────────
+    const annSection = document.getElementById('announcements-section');
+    const annList    = document.getElementById('announcements-list');
+    const catMeta = {
+        info:        { label: 'Información', icon: 'fa-circle-info', color: '#4A7B85' },
+        food:        { label: 'Desayuno · Alimentos', icon: 'fa-utensils', color: '#B07D3A' },
+        pool:        { label: 'Alberca · Amenidades', icon: 'fa-person-swimming', color: '#3A6B7A' },
+        event:       { label: 'Evento especial', icon: 'fa-star', color: '#7B5EA7' },
+        maintenance: { label: 'Mantenimiento', icon: 'fa-screwdriver-wrench', color: '#8A7158' },
+        checkout:    { label: 'Check-out', icon: 'fa-clock', color: '#9B3030' },
+    };
+
+    const qAnn = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
+    onSnapshot(qAnn, snap => {
+        annList.innerHTML = '';
+        if (snap.empty) {
+            annSection.style.display = 'none';
+            return;
+        }
+        annSection.style.display = 'block';
+        snap.forEach(docSnap => {
+            const d   = docSnap.data();
+            const cat = catMeta[d.category] || catMeta.info;
+            const card = document.createElement('div');
+            card.className = 'announcement-card';
+            card.innerHTML = `
+                <div class="ann-category">
+                    <i class="fa-solid ${cat.icon}" style="color:${cat.color};"></i>
+                    ${cat.label}
+                </div>
+                <div class="ann-title">${d.title}</div>
+                ${d.body ? `<div class="ann-body">${d.body}</div>` : ''}`;
+            annList.appendChild(card);
+        });
+    });
 }
 
 // ── VISTA ADMIN ───────────────────────────
@@ -1711,6 +2022,7 @@ function initAdmin() {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.table-container').forEach(tc => tc.classList.remove('active'));
         document.getElementById('metrics-tab').classList.remove('active');
+        document.getElementById('announcements-tab').classList.remove('active');
         const navBtns = document.querySelectorAll('.nav-btn');
         if (tabName === 'requests') {
             navBtns[0].classList.add('active');
@@ -1718,8 +2030,11 @@ function initAdmin() {
         } else if (tabName === 'suggestions') {
             navBtns[1].classList.add('active');
             document.getElementById('suggestions-tab').classList.add('active');
-        } else if (tabName === 'metrics') {
+        } else if (tabName === 'announcements') {
             navBtns[2].classList.add('active');
+            document.getElementById('announcements-tab').classList.add('active');
+        } else if (tabName === 'metrics') {
+            navBtns[3].classList.add('active');
             document.getElementById('metrics-tab').classList.add('active');
             renderMetrics();
         }
@@ -1907,6 +2222,79 @@ function initAdmin() {
     };
     window.deleteSugg = async id => {
         if (confirm('¿Eliminar esta sugerencia?')) await deleteDoc(doc(db, "suggestions", id));
+    };
+
+    // ── ANUNCIOS ADMIN ────────────────────────
+    const catMeta = {
+        info:        { label: 'Información',       icon: 'fa-circle-info',        color: '#4A7B85' },
+        food:        { label: 'Desayuno · Alimentos', icon: 'fa-utensils',         color: '#B07D3A' },
+        pool:        { label: 'Alberca · Amenidades', icon: 'fa-person-swimming',  color: '#3A6B7A' },
+        event:       { label: 'Evento especial',   icon: 'fa-star',               color: '#7B5EA7' },
+        maintenance: { label: 'Mantenimiento',     icon: 'fa-screwdriver-wrench', color: '#8A7158' },
+        checkout:    { label: 'Check-out',         icon: 'fa-clock',              color: '#9B3030' },
+    };
+
+    const qAnnAdmin = query(collection(db, "announcements"), orderBy("createdAt", "desc"));
+    onSnapshot(qAnnAdmin, snap => {
+        const list = document.getElementById('ann-admin-list');
+        list.innerHTML = '';
+        if (snap.empty) {
+            list.innerHTML = `<div class="ann-empty"><i class="fa-regular fa-bell-slash"></i>No hay anuncios activos. Publica uno arriba.</div>`;
+            return;
+        }
+        snap.forEach(docSnap => {
+            const d   = docSnap.data();
+            const id  = docSnap.id;
+            const cat = catMeta[d.category] || catMeta.info;
+            const item = document.createElement('div');
+            item.className = 'ann-item';
+            item.innerHTML = `
+                <div class="ann-item-dot" style="background:${cat.color};"></div>
+                <div class="ann-item-body">
+                    <div class="ann-item-cat"><i class="fa-solid ${cat.icon}" style="color:${cat.color};margin-right:4px;"></i>${cat.label}</div>
+                    <div class="ann-item-title">${d.title}</div>
+                    ${d.body ? `<div class="ann-item-body-text">${d.body}</div>` : ''}
+                </div>
+                <button class="ann-item-delete" onclick="deleteAnnouncement('${id}')" title="Eliminar anuncio">
+                    <i class="fa-solid fa-trash"></i>
+                </button>`;
+            list.appendChild(item);
+        });
+    });
+
+    window.publishAnnouncement = async () => {
+        const title    = document.getElementById('ann-title').value.trim();
+        const body     = document.getElementById('ann-body').value.trim();
+        const category = document.getElementById('ann-category').value;
+        if (!title) {
+            document.getElementById('ann-title').focus();
+            document.getElementById('ann-title').style.borderColor = 'var(--danger)';
+            setTimeout(() => { document.getElementById('ann-title').style.borderColor = ''; }, 2000);
+            return;
+        }
+        const btn = document.querySelector('.ann-publish-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publicando...';
+        try {
+            await addDoc(collection(db, "announcements"), {
+                title, body, category,
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('ann-title').value = '';
+            document.getElementById('ann-body').value  = '';
+            document.getElementById('ann-category').value = 'info';
+            showNotifBanner(`Anuncio publicado: ${title}`);
+        } catch (e) {
+            alert('Error al publicar el anuncio.');
+        }
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar en todas las habitaciones';
+    };
+
+    window.deleteAnnouncement = async id => {
+        if (confirm('¿Eliminar este anuncio? Desaparecerá inmediatamente de todas las habitaciones.')) {
+            await deleteDoc(doc(db, "announcements", id));
+        }
     };
 }
 </script>
